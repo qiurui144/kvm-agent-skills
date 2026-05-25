@@ -1,0 +1,34 @@
+spec_version = "1"
+
+[skill]
+id           = "kvm.first-party.click-by-ocr-text"
+version      = "0.1.0"
+source       = "first-party"
+capabilities = ["screen.read", "ocr.read", "hid.write"]
+intents      = [
+  "click the button labelled X",
+  "click the text X on screen",
+  "press the X button",
+]
+license     = "Apache-2.0"
+homepage    = "https://github.com/qiurui144/kvm-agent-skills"
+description = "Find on-screen text via OCR and click the centre of its bounding box."
+
+[run]
+type   = "wasm"
+entry  = "dist/click_by_ocr_text.wasm"
+# Placeholder until WASM build pipeline lands; validator will accept zero-sha
+# in this v1 spec but the host loader requires a real digest at install time.
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+
+[run.limits]
+memory_mb  = 32
+timeout_ms = 3000
+
+[[examples]]
+intent   = "click the Login button"
+expected = "OCR locates the text 'Login', HID click event emitted at bbox centre"
+
+[[examples]]
+intent   = "press the OK button"
+expected = "OCR locates the text 'OK', HID click event emitted at bbox centre"

@@ -1,0 +1,12 @@
+{
+  "spec_version": "1",
+  "skills": [
+    {
+      "id": "kvm.first-party.click-by-ocr-text",
+      "version": "0.1.0",
+      "source": "first-party",
+      "capabilities": ["screen.read", "ocr.read", "hid.write"],
+      "repo_subpath": "skills/click-by-ocr-text"
+    }
+  ]
+}

@@ -22,3 +22,7 @@ jobs:
         run: |
           grep -q "Copyright" LICENSE
           grep -q "License" LICENSE
+      - name: Validate skill manifests
+        run: |
+          chmod +x tools/skill-validator.sh
+          tools/skill-validator.sh skills/*/manifest.toml
